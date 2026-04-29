@@ -50,7 +50,7 @@ export default function ServerMonitor({ serverName, onAttackDetected }) {
     addLog(`INITIATING TRAFFIC INJECTION: ${attackType}`, 'trigger');
     
     try {
-      const response = await fetch('http://localhost:8000/simulate_attack', {
+      const response = await fetch('https://securify-backend.onrender.com/simulate_attack', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ server: serverName, attack_label: attackType })
